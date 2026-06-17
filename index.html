@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>上海3天2夜｜简洁行程版</title>
+<style>
+:root{
+  --bg:#0f1117;--card:#1a2030cc;--card2:#20283d;--text:#f7f8fc;--muted:#aeb8cf;
+  --line:rgba(255,255,255,.10);--blue:#7dd3fc;--pink:#f0abfc;--yellow:#fde68a;
+  --green:#86efac;--red:#fb7185;--shadow:0 18px 60px rgba(0,0,0,.36);--r:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);line-height:1.62;
+  font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(circle at 10% -5%,rgba(125,211,252,.25),transparent 30%),
+    radial-gradient(circle at 90% 10%,rgba(240,171,252,.18),transparent 26%),
+    linear-gradient(135deg,#0d1018 0%,#111827 55%,#171224 100%);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 78%);
+}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--blue),var(--pink),var(--yellow));z-index:1000;box-shadow:0 0 20px rgba(125,211,252,.7)}
+.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.hero{padding:66px 0 26px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.06);color:#d7e7ff;animation:in .65s ease both}
+h1{font-size:clamp(34px,7vw,72px);line-height:1.02;letter-spacing:-.06em;margin:18px 0 12px;animation:in .75s .05s ease both}
+.hero p{font-size:18px;color:var(--muted);max-width:900px;margin:0;animation:in .75s .1s ease both}
+.topgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;margin-top:24px}
+.glass,.card{
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+  border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(14px)
+}
+.glass{padding:20px;animation:in .75s .15s ease both}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pill{padding:12px 13px;border-radius:17px;border:1px solid var(--line);background:rgba(255,255,255,.045)}
+.pill b{display:block}.pill span{font-size:13px;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{
+  cursor:pointer;border:0;border-radius:999px;padding:10px 14px;font-weight:900;color:#07111f;
+  background:linear-gradient(135deg,var(--blue),var(--pink));transition:.25s ease
+}
+button:hover{transform:translateY(-2px)}
+button.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:900;background:rgba(14,17,23,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 0}
+nav a{white-space:nowrap;text-decoration:none;color:#dce6fb;padding:9px 12px;border-radius:999px;font-size:14px;border:1px solid transparent;transition:.25s}
+nav a:hover,nav a.active{background:rgba(125,211,252,.14);border-color:rgba(125,211,252,.25)}
+main{padding:26px 0 70px}
+section{scroll-margin-top:76px;margin:32px 0}
+h2{font-size:clamp(25px,4vw,40px);line-height:1.1;letter-spacing:-.04em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{padding:18px;box-shadow:0 12px 34px rgba(0,0,0,.22);opacity:0;transform:translateY(20px);transition:.65s cubic-bezier(.2,.9,.2,1)}
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{border-color:rgba(125,211,252,.35);background:#202840cc}
+.card h3{margin:0 0 8px;font-size:20px}
+.muted{color:var(--muted)}
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;background:var(--yellow);color:#07111f;font-size:12px;font-weight:900;margin-bottom:9px}
+.tag.b{background:var(--blue)}.tag.p{background:var(--pink)}.tag.g{background:var(--green)}.tag.r{background:var(--red);color:#fff}
+.notice{border-left:4px solid var(--yellow);padding:12px 14px;background:rgba(251,191,36,.10);border-radius:16px;margin:10px 0}
+.notice.good{border-left-color:var(--green);background:rgba(134,239,172,.10)}
+.notice.red{border-left-color:var(--red);background:rgba(251,113,133,.10)}
+.tabs,.filters{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 14px}
+.tab,.filter{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+.tab.active,.filter.active{background:linear-gradient(135deg,var(--blue),var(--pink));color:#07111f}
+.panel{display:none;animation:fade .35s ease both}.panel.active{display:block}
+.timeline{position:relative;padding-left:17px}
+.timeline::before{content:"";position:absolute;left:7px;top:9px;bottom:10px;width:2px;background:linear-gradient(var(--blue),var(--pink),transparent)}
+.item{position:relative;margin:0 0 13px;padding:15px 16px 15px 22px;border:1px solid var(--line);border-radius:19px;background:rgba(255,255,255,.045)}
+.item::before{content:"";position:absolute;left:-16px;top:23px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(125,211,252,.12)}
+.time{font-weight:950;color:#fff}.title{font-size:17px;font-weight:950;margin:1px 0}
+.choice{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.foodbtn,.choice button.foodbtn{
+  font-size:12px;border:1px solid var(--line);background:rgba(255,255,255,.075);border-radius:999px;
+  padding:6px 10px;color:#dce6fb;box-shadow:none
+}
+.foodbtn:hover,.choice button.foodbtn:hover{background:rgba(125,211,252,.18);border-color:rgba(125,211,252,.36);transform:translateY(-1px)}
+.foodgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.food{
+  border:1px solid var(--line);border-radius:20px;padding:14px;background:rgba(255,255,255,.045);
+  transition:.25s ease;opacity:0;transform:translateY(16px)
+}
+.food.show{opacity:1;transform:translateY(0)}
+.food:hover{transform:translateY(-3px);border-color:rgba(125,211,252,.35);background:rgba(255,255,255,.075)}
+.foodtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.food h4{margin:0 0 4px;font-size:18px}
+.rank{border-radius:14px;padding:4px 8px;font-size:12px;font-weight:950;color:#07111f;background:var(--green);white-space:nowrap}
+.rank.b{background:var(--blue)}.rank.c{background:var(--yellow)}.rank.d{background:#a3a3a3}.rank.p{background:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:999px;padding:4px 8px;color:#dce6fb}
+.check label{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.045);margin:7px 0}
+input[type=checkbox]{accent-color:#7dd3fc;margin-top:5px;transform:scale(1.15)}
+.rainonly{display:none}
+body.rain .rainonly{display:block}
+body.rain .sunonly{display:none}
+body.rain{
+  background:
+    radial-gradient(circle at 10% -5%,rgba(125,211,252,.27),transparent 30%),
+    radial-gradient(circle at 85% 12%,rgba(75,85,99,.35),transparent 28%),
+    linear-gradient(135deg,#0c1220 0%,#111827 58%,#1e293b 100%);
+}
+#foodTip{
+  position:absolute;z-index:1200;width:min(360px,calc(100vw - 32px));display:none;
+  border:1px solid rgba(125,211,252,.36);background:rgba(20,26,40,.98);border-radius:20px;
+  box-shadow:0 18px 60px rgba(0,0,0,.5);backdrop-filter:blur(18px);padding:14px;
+  animation:tipIn .18s ease both
+}
+#foodTip.show{display:block}
+#foodTip h4{margin:0 0 4px;font-size:18px}
+#foodTip .area{font-size:12px;color:#dce6fb;margin-bottom:8px}
+#foodTip ul{margin:8px 0 8px 18px;padding:0;color:#f7f8fc}
+#foodTip li{margin:3px 0}
+#foodTip .tipNote{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+#foodTip .closeTip{position:absolute;right:10px;top:8px;background:transparent;color:#dce6fb;border:0;padding:4px 8px;box-shadow:none;font-size:18px}
+footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--line)}
+@keyframes in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tipIn{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:880px){.topgrid,.grid3,.grid2,.foodgrid,.quick{grid-template-columns:1fr}.hero{padding-top:42px}}
+@media print{.nav,.controls,.progress,.filters,.tabs,#foodTip{display:none!important}body{background:#fff;color:#000}.card,.glass,.food,.item{box-shadow:none;background:#fff;color:#000;border-color:#ccc}.muted,.sub{color:#333}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div id="foodTip" role="dialog" aria-live="polite"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">上海 3天2夜｜6.18–6.20｜共享版</div>
+    <h1>上海旅行规划</h1>
+    <p>主线：外滩、东方明珠/陆家嘴、豫园、武康路、交大徐汇。餐厅按钮可点开看 3–4 人点单建议。</p>
+
+    <div class="topgrid">
+      <div class="glass">
+        <div class="quick">
+          <div class="pill"><b>6/18 到达</b><span>10:25 澳门 → 13:05 上海虹桥</span></div>
+          <div class="pill"><b>酒店</b><span>YUNIK 电竞酒店｜延安西路1119号2号楼</span></div>
+          <div class="pill"><b>6/20 上午</b><span>上海交通大学徐汇校区拍毕业照</span></div>
+          <div class="pill"><b>6/20 返程</b><span>21:35 虹桥 → 23:55 珠海金湾</span></div>
+        </div>
+        <div class="controls">
+          <button id="rainBtn">🌧️ 雨天模式</button>
+          <button class="secondary" id="copyBtn">📋 复制行程</button>
+          <button class="secondary" onclick="window.print()">🖨️ 存 PDF</button>
+        </div>
+      </div>
+      <div class="glass">
+        <h3 style="margin:0 0 8px">执行原则</h3>
+        <p class="muted" style="margin:0">每天只保留 1–2 个核心景点；餐厅排队超过 30–40 分钟就换；6/20 不压机场时间。</p>
+        <div class="notice red">6/20 建议 18:45 左右出发去虹桥机场。</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="nav">
+  <div class="wrap">
+    <nav id="nav">
+      <a href="#summary">总览</a>
+      <a href="#days">每日行程</a>
+      <a href="#food">餐厅选择</a>
+      <a href="#spots">景点优先级</a>
+      <a href="#airport">机场时间</a>
+      <a href="#check">清单</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+<section id="summary">
+  <h2>总览</h2>
+  <p class="sub">按顺路程度安排，想吃哪家当天直接替换。</p>
+  <div class="grid3">
+    <div class="card"><span class="tag b">Day 1</span><h3>到达 + 陆家嘴/外滩</h3><p class="muted">天气好：东方明珠/陆家嘴 → 晚饭 → 外滩夜景。天气差：南京东路小吃 → 外滩。</p></div>
+    <div class="card"><span class="tag p">Day 2</span><h3>豫园 + 新天地/淮海路</h3><p class="muted">上午豫园，午饭小吃，下午新天地/商场，晚饭本帮菜或火烧云。</p></div>
+    <div class="card"><span class="tag g">Day 3</span><h3>交大 + 武康路 + 返程</h3><p class="muted">上午拍毕业照，中午徐汇吃饭，下午武康路，傍晚回酒店拿行李去机场。</p></div>
+  </div>
+</section>
+
+<section id="days">
+  <h2>每日行程</h2>
+  <p class="sub">点击餐厅按钮查看 3–4 人点单建议。</p>
+  <div class="tabs">
+    <button class="tab active" data-panel="d1">6/18</button>
+    <button class="tab" data-panel="d2">6/19</button>
+    <button class="tab" data-panel="d3">6/20</button>
+  </div>
+
+  <div class="panel active" id="d1">
+    <div class="card">
+      <h3>6月18日｜到达上海 + 外滩</h3>
+      <div class="timeline">
+        <div class="item"><div class="time">08:15</div><div class="title">到澳门机场</div><p class="muted">10:25 起飞，别压线。</p></div>
+        <div class="item"><div class="time">13:05–15:10</div><div class="title">到虹桥 → 酒店</div><p class="muted">拿行李后建议打车/网约车去酒店。</p></div>
+        <div class="item"><div class="time">16:00–18:30</div><div class="title">二选一</div><p class="sunonly muted">天气好：陆家嘴 / 东方明珠。</p><p class="rainonly muted">雨大：南京东路 / 人民广场附近吃小笼生煎，少走路。</p><div class="choice"><button class="foodbtn" data-food="金匠">金匠</button><button class="foodbtn" data-food="肥姨妈">肥姨妈</button><button class="foodbtn" data-food="七欣天">七欣天</button><button class="foodbtn" data-food="莱莱小笼">莱莱小笼</button><button class="foodbtn" data-food="大壶春">大壶春</button></div></div>
+        <div class="item"><div class="time">19:30–21:30</div><div class="title">外滩夜景</div><p class="muted">和平饭店、外滩观景平台、外白渡桥方向。拍完回酒店。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="d2">
+    <div class="card">
+      <h3>6月19日｜豫园 + 淮海路/新天地</h3>
+      <div class="timeline">
+        <div class="item"><div class="time">09:30–11:40</div><div class="title">豫园 + 城隍庙外圈</div><p class="muted">园林、九曲桥、老城厢氛围。游客区少吃正餐。</p></div>
+        <div class="item"><div class="time">12:00–13:30</div><div class="title">午饭选择</div><p class="muted">豫园出来后选附近或去淮海路。</p><div class="choice"><button class="foodbtn" data-food="耳光馄饨">耳光馄饨</button><button class="foodbtn" data-food="大壶春">大壶春</button><button class="foodbtn" data-food="莱莱小笼">莱莱小笼</button></div></div>
+        <div class="item"><div class="time">14:00–17:00</div><div class="title">新天地 / 淮海路 / K11</div><p class="sunonly muted">雨小：新天地、淮海路慢逛。</p><p class="rainonly muted">雨大：K11、商场咖啡、一大会址/上博东馆。</p><div class="choice"><button class="foodbtn" data-food="Professor Lee">Professor Lee</button><button class="foodbtn" data-food="火烧云">火烧云</button><button class="foodbtn" data-food="兰心餐厅">兰心餐厅</button></div></div>
+        <div class="item"><div class="time">18:00–20:00</div><div class="title">晚饭选择</div><p class="muted">想吃本帮菜：兰心/人和馆；想吃重口味：火烧云。</p><div class="choice"><button class="foodbtn" data-food="兰心餐厅">兰心餐厅</button><button class="foodbtn" data-food="人和馆">人和馆</button><button class="foodbtn" data-food="火烧云">火烧云</button><button class="foodbtn" data-food="Maki House">Maki House</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="d3">
+    <div class="card">
+      <h3>6月20日｜交大徐汇 + 武康路 + 返程</h3>
+      <div class="timeline">
+        <div class="item"><div class="time">08:30–09:00</div><div class="title">退房寄存行李</div><p class="muted">带证件、伞、充电宝、拍照衣服。</p></div>
+        <div class="item"><div class="time">09:30–11:30</div><div class="title">上海交通大学徐汇校区</div><p class="muted">毕业照：校门、校名石、老建筑、林荫道。</p></div>
+        <div class="item"><div class="time">11:45–13:30</div><div class="title">午饭选择</div><p class="muted">徐汇附近吃，不要跑太远。</p><div class="choice"><button class="foodbtn" data-food="人和馆">人和馆</button><button class="foodbtn" data-food="复茂">复茂</button><button class="foodbtn" data-food="红楼/小红楼">红楼/小红楼</button><button class="foodbtn" data-food="广屋">广屋</button></div></div>
+        <div class="item"><div class="time">13:40–15:10</div><div class="title">武康路 / 武康大楼</div><p class="muted">拍照 30–60 分钟即可；雨大改徐家汇商场。</p></div>
+        <div class="item"><div class="time">15:30–17:30</div><div class="title">回酒店拿行李 + 轻食</div><p class="muted">不吃太撑，准备去机场。</p><div class="choice"><button class="foodbtn" data-food="Maki House">Maki House</button><button class="foodbtn" data-food="广屋">广屋</button><button class="foodbtn" data-food="孙家酱蟹">孙家酱蟹</button><button class="foodbtn" data-food="盈田盈粥庄">盈田盈粥庄</button></div></div>
+        <div class="item"><div class="time">18:45</div><div class="title">去虹桥机场</div><p class="muted">建议 19:45–20:00 到机场，20:30 前完成值机/托运。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="food">
+  <h2>餐厅选择</h2>
+  <p class="sub">点击餐厅名查看点单建议。</p>
+  <div class="filters">
+    <button class="filter active" data-f="all">全部</button>
+    <button class="filter" data-f="A">A 主推</button>
+    <button class="filter" data-f="B">B 备选</button>
+    <button class="filter" data-f="C">C 条件</button>
+  </div>
+
+  <div class="foodgrid">
+    <div class="food" data-r="A"><div class="foodtop"><h4><button class="foodbtn" data-food="莱莱小笼">莱莱小笼·乔艾</button></h4><span class="rank">A</span></div><p class="muted">南京东路/人民广场。适合 6/18 美食线或 6/19 午饭。</p></div>
+    <div class="food" data-r="A"><div class="foodtop"><h4><button class="foodbtn" data-food="大壶春">大壶春</button></h4><span class="rank">A</span></div><p class="muted">外滩/南京东路附近。适合外滩前后吃。</p></div>
+    <div class="food" data-r="A"><div class="foodtop"><h4><button class="foodbtn" data-food="兰心餐厅">兰心餐厅</button></h4><span class="rank">A</span></div><p class="muted">进贤路，淮海路/新天地线顺。适合 6/19 晚饭。</p></div>
+    <div class="food" data-r="A"><div class="foodtop"><h4><button class="foodbtn" data-food="人和馆">人和馆</button></h4><span class="rank">A</span></div><p class="muted">徐汇/肇嘉浜路方向。适合 6/19 晚饭或 6/20 午饭。</p></div>
+    <div class="food" data-r="A"><div class="foodtop"><h4><button class="foodbtn" data-food="耳光馄饨">耳光馄饨</button></h4><span class="rank">A</span></div><p class="muted">豫园/老西门后顺路。适合 6/19 午饭。</p></div>
+    <div class="food" data-r="A"><div class="foodtop"><h4><button class="foodbtn" data-food="火烧云">火烧云</button></h4><span class="rank">A</span></div><p class="muted">新天地/淮海路。适合 6/19 晚饭。</p></div>
+    <div class="food" data-r="A"><div class="foodtop"><h4><button class="foodbtn" data-food="金匠">金匠</button></h4><span class="rank">A</span></div><p class="muted">陆家嘴/正大广场方向。适合 6/18 东方明珠后。</p></div>
+    <div class="food" data-r="B"><div class="foodtop"><h4><button class="foodbtn" data-food="复茂">复茂</button></h4><span class="rank b">B</span></div><p class="muted">徐汇方向。适合 6/20 午饭或早晚饭。</p></div>
+    <div class="food" data-r="B"><div class="foodtop"><h4><button class="foodbtn" data-food="Professor Lee">Professor Lee</button></h4><span class="rank b">B</span></div><p class="muted">K11/淮海路。适合 6/19 下午或晚饭备选。</p></div>
+    <div class="food" data-r="B"><div class="foodtop"><h4><button class="foodbtn" data-food="Maki House">Maki House</button></h4><span class="rank b">B</span></div><p class="muted">静安/愚园路方向。适合回酒店方向吃。</p></div>
+    <div class="food" data-r="B"><div class="foodtop"><h4><button class="foodbtn" data-food="红楼/小红楼">红楼 / 小红楼</button></h4><span class="rank b">B</span></div><p class="muted">徐汇附近，适合 6/20 交大后顺路。</p></div>
+    <div class="food" data-r="B"><div class="foodtop"><h4><button class="foodbtn" data-food="广屋">广屋</button></h4><span class="rank b">B</span></div><p class="muted">酒店/长宁方向备选，适合 6/20 轻食或晚饭。</p></div>
+    <div class="food" data-r="C"><div class="foodtop"><h4><button class="foodbtn" data-food="肥姨妈">肥姨妈</button></h4><span class="rank c">C</span></div><p class="muted">想吃螺蛳粉再去。可接 6/18 浦东线。</p></div>
+    <div class="food" data-r="C"><div class="foodtop"><h4><button class="foodbtn" data-food="七欣天">七欣天</button></h4><span class="rank c">C</span></div><p class="muted">适合多人海鲜锅，但比较占时间。</p></div>
+    <div class="food" data-r="C"><div class="foodtop"><h4><button class="foodbtn" data-food="孙家酱蟹">孙家酱蟹</button></h4><span class="rank c">C</span></div><p class="muted">韩国街/虹桥方向。特别想吃再去。</p></div>
+    <div class="food" data-r="C"><div class="foodtop"><h4><button class="foodbtn" data-food="盈田盈粥庄">盈田盈粥庄</button></h4><span class="rank c">C</span></div><p class="muted">位置不一定顺，除非刚好在附近或想吃清淡。</p></div>
+  </div>
+</section>
+
+<section id="spots">
+  <h2>景点优先级</h2>
+  <p class="sub">没必要全部打卡，按天气和体力选。</p>
+  <div class="grid2">
+    <div class="card"><span class="tag g">P1</span><h3>外滩夜景</h3><p class="muted">第一天晚上最值得。陆家嘴 skyline、和平饭店、外白渡桥方向。</p></div>
+    <div class="card"><span class="tag g">P1</span><h3>豫园</h3><p class="muted">第二天上午。雨天也可以拍，注意防滑。</p></div>
+    <div class="card"><span class="tag g">P1</span><h3>交大徐汇 + 武康路</h3><p class="muted">第三天主线。毕业照优先，武康路拍照即可。</p></div>
+    <div class="card"><span class="tag b">P2</span><h3>东方明珠 / 陆家嘴</h3><p class="muted">天气好就去；雨大雾大只地面拍照，不登塔。</p></div>
+  </div>
+</section>
+
+<section id="airport">
+  <h2>机场时间</h2>
+  <div class="grid2">
+    <div class="card"><h3>澳门 → 上海</h3><div class="notice good">10:25 起飞，08:15 左右到澳门机场。</div></div>
+    <div class="card"><h3>上海 → 珠海 → 澳门</h3><div class="notice red">21:35 起飞，18:45 左右出发去虹桥机场。</div><p class="muted">23:55 到珠海后，优先横琴/青茂口岸回澳门。</p></div>
+  </div>
+</section>
+
+<section id="check">
+  <h2>随身清单</h2>
+  <div class="grid2">
+    <div class="card check">
+      <h3>证件电子</h3>
+      <label><input type="checkbox" data-k="c1">证件、航班、酒店截图</label>
+      <label><input type="checkbox" data-k="c2">支付宝/微信支付、银行卡</label>
+      <label><input type="checkbox" data-k="c3">充电宝、数据线、流量</label>
+    </div>
+    <div class="card check">
+      <h3>雨天拍照</h3>
+      <label><input type="checkbox" data-k="c4">雨伞、纸巾、备用袜子</label>
+      <label><input type="checkbox" data-k="c5">毕业照衣服、鞋子</label>
+      <label><input type="checkbox" data-k="c6">6/20 18:45 去机场闹钟</label>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">实际营业、排队和分店以当天大众点评/高德为准。</div>
+</footer>
+
+<script>
+
+const FOOD = {
+  "莱莱小笼": {
+    area:"南京东路 / 人民广场",
+    must:["蟹粉鲜肉小笼 2笼","鲜肉小笼或蟹膏鲜肉小笼 1笼","蟹粉虾仁拌面 1份","炸猪排 2份","鲜肉小馄饨或鸡鸭血汤 1–2碗"],
+    note:"适合外滩前后。怕腥少点纯蟹粉，优先蟹粉鲜肉。"
+  },
+  "大壶春": {
+    area:"南京东路 / 云南南路 / 外滩线",
+    must:["鲜肉生煎 2–3份","三拼生煎或荠菜鲜肉生煎 1份","牛肉粉丝汤或小馄饨 2碗","排骨年糕 1份"],
+    note:"传统生煎，皮更厚实。适合作为小吃，不用当大餐。"
+  },
+  "兰心餐厅": {
+    area:"进贤路 / 淮海路 / 新天地线",
+    must:["红烧肉 1份","油爆虾 1份","酱鸭或葱油鸡 1份","草头 1份","腌笃鲜或汤 1份"],
+    note:"店小，人多容易排队；适合6/19晚饭。"
+  },
+  "人和馆": {
+    area:"徐汇 / 肇嘉浜路 / 交大线",
+    must:["蟹粉捞饭 1份","红烧肉 1份","甜酸鱼或熏鱼 1份","草头或时蔬 1份","腌笃鲜或汤 1份"],
+    note:"适合3–4人吃一顿正式本帮菜。"
+  },
+  "耳光馄饨": {
+    area:"豫园 / 老西门 / 黄家阙路",
+    must:["招牌炸猪排 2份","拌馄饨 2份","菜肉/荠菜鲜肉馄饨 2碗","葱油拌面或辣酱面 1份"],
+    note:"适合6/19豫园后午饭，快吃快走。"
+  },
+  "火烧云": {
+    area:"新天地 / 淮海路",
+    must:["土司铜锅油焖鸡 1锅","小锅米线 1份","蒜香鸡脚 1份","酸笋炒空心菜 1份","米酒/饮料 1壶"],
+    note:"微微辣也可能偏辣，不能吃辣就点不辣或微微辣。"
+  },
+  "金匠": {
+    area:"陆家嘴 / 正大广场",
+    must:["三文鱼寿司 1–2份","甜虾刺身 1份","寿喜锅 1份","火炙焦糖三文鱼 1份","鹅肝寿司或加州卷 1份"],
+    note:"适合6/18东方明珠后。"
+  },
+  "复茂": {
+    area:"徐汇 / 宛平南路方向",
+    must:["手抓/卤水小龙虾 1份","十三香小龙虾 1份","烧烤串 3–5种","凉菜 1份","主食 1份"],
+    note:"更适合多人夜宵或午晚饭；赶飞机当天别吃太撑。"
+  },
+  "Professor Lee": {
+    area:"K11 / 淮海中路",
+    must:["备长炭直火烤肥牛 1份","番茄泡菜五花肉烩饭 1份","韩式辣味咕咾鸡 1份","明虾辣酱奶油意面 1份","韩式炒粉丝或墨鱼汁芝士饭团 1份"],
+    note:"适合6/19新天地/淮海路备选。"
+  },
+  "Maki House": {
+    area:"静安 / 愚园路 / 回酒店方向",
+    must:["软壳蟹手卷 2–4只","鹅肝寿司 2–4贯","三文鱼/甜虾刺身 1份","厚烤牛舌 1份","彩羽太卷或炸草鞋饼 1份"],
+    note:"适合不想吃重口味时。热门时可能等位。"
+  },
+  "红楼/小红楼": {
+    area:"衡山路 / 徐汇 / 武康路附近",
+    must:["先确认具体店铺","轻食/下午茶 1–2份","主菜按当天菜单选 2份","甜品 1份"],
+    note:"更适合拍照和休息，不作为必吃正餐。"
+  },
+  "广屋": {
+    area:"长宁 / 中山公园 / 酒店方向",
+    must:["鳗鱼饭 1份","烤五花肉 1份","刺身或寿司 1份","杏仁豆腐 1份"],
+    note:"适合作为酒店附近备选，不专门绕路。"
+  },
+  "肥姨妈": {
+    area:"浦东八佰伴 / 陆家嘴附近分店",
+    must:["螺蛳粉 3–4碗","炸蛋 2–4个","鸭脚/卤味按胃口加","冰渣豆花 1–2份"],
+    note:"味道重，适合特别想吃螺蛳粉时。"
+  },
+  "七欣天": {
+    area:"看最近分店",
+    must:["波格力蟹/迷踪蟹 1锅","大虾或青口贝 1份","牛肉/羊肉卷 1份","蔬菜拼盘 1份","锅底拌饭或蛋炒饭 1份"],
+    note:"比较占时间，适合不赶路的正餐。"
+  },
+  "孙家酱蟹": {
+    area:"韩国街 / 虹莘路",
+    must:["酱蟹 1份","飞鱼籽黄油拌饭 1–2份","酱虾 1份","海鲜葱饼 1份","海带汤或大酱汤 1份"],
+    note:"偏绕；不建议临飞前吃太多冷海鲜。"
+  },
+  "盈田盈粥庄": {
+    area:"看最近分店",
+    must:["海鲜砂锅粥 1锅","基围虾/蛤蜊/三黄鸡作粥料","猪颈肉 1份","生煎或煎饺 1份"],
+    note:"适合想吃清淡时；位置不顺就不专门去。"
+  }
+};
+
+
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; if(currentBtn) positionTip(currentBtn);});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.card,.food').forEach(el=>io.observe(el));
+
+const navLinks=[...document.querySelectorAll('#nav a')];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+const no=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.remove('active'));let a=navLinks.find(x=>x.getAttribute('href')==='#'+e.target.id);if(a)a.classList.add('active')}})},{rootMargin:'-35% 0px -55% 0px'});
+secs.forEach(s=>s&&no.observe(s));
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{closeTip();document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.panel).classList.add('active')});
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{closeTip();document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');let f=b.dataset.f;document.querySelectorAll('.food').forEach(x=>{x.style.display=(f==='all'||x.dataset.r===f)?'':'none'})});
+
+document.getElementById('rainBtn').onclick=()=>{document.body.classList.toggle('rain');document.getElementById('rainBtn').textContent=document.body.classList.contains('rain')?'☀️ 普通模式':'🌧️ 雨天模式';closeTip();};
+document.querySelectorAll('input[data-k]').forEach(c=>{let k='sh-v4-'+c.dataset.k;c.checked=localStorage.getItem(k)==='1';c.onchange=()=>localStorage.setItem(k,c.checked?'1':'0')});
+
+const tip=document.getElementById('foodTip');
+let currentBtn=null;
+
+function renderTip(name){
+  const f=FOOD[name];
+  if(!f) return "";
+  return `<button class="closeTip" aria-label="关闭">×</button>
+    <h4>${name}</h4>
+    <div class="area">${f.area}</div>
+    <b>3–4人建议点：</b>
+    <ul>${f.must.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="tipNote">${f.note}</div>`;
+}
+
+function positionTip(btn){
+  if(!btn || !tip.classList.contains('show')) return;
+  const rect=btn.getBoundingClientRect();
+  const gap=8;
+  const margin=16;
+  let width=Math.min(360, window.innerWidth - margin*2);
+  tip.style.width=width+'px';
+  let left=rect.left + window.scrollX;
+  if(left + width > window.scrollX + window.innerWidth - margin) left = window.scrollX + window.innerWidth - width - margin;
+  if(left < window.scrollX + margin) left = window.scrollX + margin;
+
+  tip.style.left=left+'px';
+  tip.style.top=(rect.bottom + window.scrollY + gap)+'px';
+
+  const height=tip.offsetHeight;
+  const bottom=window.scrollY + window.innerHeight - margin;
+  if(rect.bottom + window.scrollY + gap + height > bottom){
+    const above=rect.top + window.scrollY - height - gap;
+    if(above > window.scrollY + margin) tip.style.top=above+'px';
+  }
+}
+
+function showTip(btn){
+  const name=btn.dataset.food;
+  if(currentBtn===btn && tip.classList.contains('show')){closeTip();return;}
+  tip.innerHTML=renderTip(name);
+  tip.classList.add('show');
+  currentBtn=btn;
+  requestAnimationFrame(()=>positionTip(btn));
+}
+
+function closeTip(){
+  tip.classList.remove('show');
+  tip.innerHTML="";
+  currentBtn=null;
+}
+
+document.addEventListener('click',(e)=>{
+  const btn=e.target.closest('.foodbtn');
+  if(btn){e.preventDefault();e.stopPropagation();showTip(btn);return;}
+  if(!e.target.closest('#foodTip')) closeTip();
+});
+tip.addEventListener('click',(e)=>{
+  if(e.target.closest('.closeTip')){e.stopPropagation();closeTip();}
+});
+window.addEventListener('resize',()=>{if(currentBtn) positionTip(currentBtn);});
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape') closeTip();});
+
+document.getElementById('copyBtn').onclick=async()=>{let t=`上海3天2夜：
+6/18：08:15澳门机场 → 10:25飞上海 → 13:05虹桥 → 酒店 → 天气好东方明珠/陆家嘴，雨大南京东路小吃 → 外滩夜景。餐厅：金匠/肥姨妈/七欣天/莱莱小笼/大壶春。
+6/19：豫园 → 午饭耳光馄饨/大壶春/莱莱小笼 → 新天地/淮海路/K11 → 晚饭兰心/人和馆/火烧云/Professor Lee/Maki House。
+6/20：退房寄存 → 交大徐汇毕业照 → 午饭人和馆/复茂/红楼/广屋 → 武康路 → 15:30回酒店拿行李 → 18:45去虹桥 → 21:35飞珠海。`;
+try{await navigator.clipboard.writeText(t);let o=copyBtn.textContent;copyBtn.textContent='✅ 已复制';setTimeout(()=>copyBtn.textContent=o,1300)}catch(e){alert(t)}};
+</script>
+</body>
+</html>
